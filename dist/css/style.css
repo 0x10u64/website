@@ -64,6 +64,20 @@ section.no-bg {
   border: none;
 }
 
+section.title {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section.title > .image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 a {
   position: relative;
   color: #000;
