@@ -4,13 +4,27 @@
   padding: 0;
 }
 
-@keyframes background-animation {
+@keyframes background-animation-x {
   0% {
-    background-position: 0 0;
+    background-position-x: 0;
+  }
+
+  50% {
+    background-position-x: 80vh;
   }
 
   100% {
-    background-position: 20vh 20vh;
+    background-position-x: 0;
+  }
+}
+
+@keyframes background-animation-y {
+  0% {
+    background-position-y: 0;
+  }
+
+  100% {
+    background-position-y: 20vh;
   }
 }
 
@@ -26,7 +40,9 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: background-animation 1s linear infinite;
+  animation:
+    background-animation-x 4s ease-in-out infinite,
+    background-animation-y 0.5s linear infinite;
 }
 
 body.messages {
