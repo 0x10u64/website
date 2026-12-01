@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Cousine";
+  src: url("/fonts/Cousine-Regular.ttf") format("truetype");
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -34,7 +39,7 @@ body {
   background-image: url("/img/yui.png");
   background-size: 20vh 20vh;
   background-attachment: fixed;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Cousine", monospace;
   font-size: 1rem;
   min-height: 100vh;
   display: flex;
@@ -46,7 +51,7 @@ body {
 }
 
 body.messages {
-  background-image: none;
+  background: #000;
 }
 
 main {
@@ -69,10 +74,10 @@ main {
 }
 
 section {
-  padding: 1rem;
-  background: #fff;
-  border: 1px solid #808080;
-  border-radius: 1rem;
+  padding: 8px;
+  color: #ccc;
+  background: #222;
+  border: 2px solid #057;
 }
 
 section.no-bg {
@@ -81,6 +86,8 @@ section.no-bg {
 }
 
 section.title {
+  color: #000;
+  padding: 2rem;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -96,28 +103,21 @@ section.title > .image {
 
 a {
   position: relative;
-  color: #000;
-  text-decoration-color: #00000080;
+  color: #057;
+  text-decoration-color: #00557780;
   text-decoration-thickness: 2px;
-  transition: 250ms ease;
 }
 
 a:hover {
-  text-decoration-color: #000;
-}
-
-hr {
-  border: none;
-  background: #000;
-  width: 100%;
-  height: 2px;
+  text-decoration-color: #057;
 }
 
 input,
 textarea,
 button {
   padding: 4px;
-  font-family: "Geist", serif;
+  font-family: "Cousine", monospace;
+  font-weight: 400;
   font-size: 1rem;
 }
 
