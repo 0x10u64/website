@@ -29,30 +29,6 @@ export default {
     }
 
     if (content) {
-      const limit = 5;
-      const params = new URLSearchParams({
-        method: "user.getrecenttracks",
-        user: env.LAST_FM_USERNAME,
-        api_key: env.LAST_FM_API_KEY,
-        format: "json",
-        limit: String(limit),
-      });
-
-      const lastfmResponse = await fetch(
-        `https://ws.audioscrobbler.com/2.0/?${params}`,
-      );
-
-      const tracks = await lastfmResponse.json();
-      const tracksHtml = tracks.recenttracks.track
-        .slice(0, limit)
-        .map(
-          (track, index) =>
-            `<span><code>${index + 1}.</code> <a href="${track.url}">${track.artist["#text"]} - ${track.name}</a></span>`,
-        )
-        .join("");
-
-      content = content.replace("{tracks}", tracksHtml);
-
       let meows;
 
       try {
