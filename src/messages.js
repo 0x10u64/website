@@ -7,7 +7,27 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 import { randomUUID } from "node:crypto";
 
+/**
+ * @param {Request} request
+ * @param {any} env
+ */
 export async function messages(request, env) {
+  try {
+    return await handleMessages(request, env);
+  } catch (err) {
+    console.error("Unexpected error handling messages:", err);
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+}
+
+/**
+ * @param {Request} request
+ * @param {any} env
+ */
+async function handleMessages(request, env) {
   const url = new URL(request.url);
 
   const s3 = new S3Client({
@@ -40,25 +60,30 @@ export async function messages(request, env) {
       ).all();
 
       const messages = await Promise.all(
-        results.map(async (message) => {
-          let file_url = null;
+        results.map(
+          /**
+           * @param {any} message
+           */
+          async (message) => {
+            let file_url = null;
 
-          if (message.file_name) {
-            const command = new GetObjectCommand({
-              Bucket: "website-b2",
-              Key: message.file_name,
-            });
+            if (message.file_name) {
+              const command = new GetObjectCommand({
+                Bucket: "website-b2",
+                Key: message.file_name,
+              });
 
-            file_url = await getSignedUrl(s3, command, {
-              expiresIn: 600,
-            });
-          }
+              file_url = await getSignedUrl(s3, command, {
+                expiresIn: 600,
+              });
+            }
 
-          return {
-            ...message,
-            file_url,
-          };
-        }),
+            return {
+              ...message,
+              file_url,
+            };
+          },
+        ),
       );
 
       return new Response(JSON.stringify({ messages }), {
@@ -107,7 +132,7 @@ export async function messages(request, env) {
         new PutObjectCommand({
           Bucket: "website-b2",
           Key: fileName,
-          Body: await file.arrayBuffer(),
+          Body: new Uint8Array(await file.arrayBuffer()),
           ContentType: file.type,
         }),
       );
@@ -131,16 +156,11 @@ export async function messages(request, env) {
       headers: { "Content-Type": "application/json" },
     });
   } catch (err) {
-    return new Response(
-      JSON.stringify({
-        error: err.message,
-      }),
-      {
-        status: 500,
-        headers: {
-          "Content-Type": "application/json",
-        },
+    return new Response(JSON.stringify({ error: "Failed to create message" }), {
+      status: 500,
+      headers: {
+        "Content-Type": "application/json",
       },
-    );
+    });
   }
 }

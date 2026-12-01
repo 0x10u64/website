@@ -1,5 +1,11 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  const container = document.getElementById("messages");
+  let el = document.getElementById("messages");
+  if (!(el instanceof HTMLElement)) {
+    throw new Error("#messages must be an HTML element");
+  }
+
+  const container = el;
+
   const password = new URLSearchParams(window.location.search).get("password");
 
   try {
@@ -16,44 +22,51 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     container.replaceChildren();
-    data.messages.forEach((message, index) => {
-      if (index > 0) {
-        container.append(document.createElement("hr"));
-      }
+    data.messages.forEach(
+      /**
+       * @param {any} message
+       */
+      (message) => {
+        const section = document.createElement("section");
 
-      const section = document.createElement("section");
+        const text = document.createElement("p");
+        text.style.whiteSpace = "pre-wrap";
 
-      const text = document.createElement("pre");
-      text.style.whiteSpace = "pre-wrap";
+        const timestamp = new Date(message.created_at).toUTCString();
 
-      const timestamp = new Date(message.created_at).toUTCString();
+        text.textContent = `From ${message.author || "Anonymous"}\nat ${timestamp}:\n\n${message.content}`;
+        section.append(text);
 
-      text.textContent = `From ${message.author || "Anonymous"}\nat ${timestamp}:\n\n${message.content}`;
-      section.append(text);
+        if (message.file_url) {
+          section.append(document.createElement("br"));
 
-      if (message.file_url) {
-        const img = document.createElement("img");
-        img.src = message.file_url;
-        img.style.maxWidth = "16rem";
-        img.style.maxHeight = "16rem";
-        section.append(img);
-      }
+          const img = document.createElement("img");
+          img.src = message.file_url;
+          img.style.width = "100%";
+          img.style.maxWidth = "16rem";
+          section.append(img);
 
-      section.append(document.createElement("br"));
+          section.append(document.createElement("br"));
+        }
 
-      const a = document.createElement("a");
-      a.href = "/";
-      a.textContent = "0x10u64.pages.dev";
-      a.style.fontFamily = "monospace";
-      a.style.color = "#00f";
-      a.style.textDecorationColor = "#00f";
-      section.append(a);
+        section.append(document.createElement("br"));
 
-      container.append(section);
-    });
+        const a = document.createElement("a");
+        a.href = "/";
+        a.textContent = "0x10u64.pages.dev";
+        a.style.fontFamily = "monospace";
+        a.style.color = "#057";
+        a.style.textDecorationColor = "#057";
+        section.append(a);
+
+        container.append(section);
+      },
+    );
   } catch (err) {
     const message = document.createElement("code");
-    message.textContent = err.message;
+    if (err instanceof Error) {
+      message.textContent = err.message;
+    }
     container.replaceChildren(message);
   }
 });

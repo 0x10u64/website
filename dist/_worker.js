@@ -5,6 +5,11 @@ import { messages } from "../src/messages";
 import { meow } from "../src/meow";
 
 export default {
+  /**
+   * @param {Request} request
+   * @param {any} env
+   * @returns
+   */
   async fetch(request, env) {
     const pathname = new URL(request.url).pathname;
 
