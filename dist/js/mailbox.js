@@ -55,8 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         a.href = "/";
         a.textContent = "0x10u64.pages.dev";
         a.style.fontFamily = "monospace";
-        a.style.color = "#057";
-        a.style.textDecorationColor = "#057";
+        a.style.textDecorationColor = "#fff";
         section.append(a);
 
         container.append(section);
