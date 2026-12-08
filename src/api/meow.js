@@ -1,4 +1,8 @@
-export async function meow(request, env) {
+/**
+ * @param {Request} request
+ * @param {any} env
+ */
+export default async (request, env) => {
   const getMeows = async () => {
     const result = await env.DB.prepare(
       `
@@ -15,8 +19,11 @@ export async function meow(request, env) {
     case "GET":
       try {
         return Response.json({ meows: await getMeows() });
-      } catch (err) {
-        return Response.json({ error: err.message }, { status: 500 });
+      } catch {
+        return Response.json(
+          { error: "Internal Server Error" },
+          { status: 500 },
+        );
       }
     case "POST":
       const result = await env.DB.prepare(
@@ -30,10 +37,13 @@ export async function meow(request, env) {
 
       try {
         return Response.json({ meows: parseInt(result.value) });
-      } catch (err) {
-        return Response.json({ error: err.message }, { status: 500 });
+      } catch {
+        return Response.json(
+          { error: "Internal Server Error" },
+          { status: 500 },
+        );
       }
     default:
       return new Response("Method Not Allowed", { status: 405 });
   }
-}
+};

@@ -1,30 +1,51 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const els = {
-    messageForm: document.getElementById("messageForm"),
-    messageFormStatus: document.getElementById("messageFormStatus"),
-    messageFileSpan: document.getElementById("messageFileSpan"),
-    meows: document.getElementById("meows"),
-    meowButton: document.getElementById("meowButton"),
-    meowMessage: document.getElementById("meowMessage"),
-    localTime: document.getElementById("localTime"),
+  /**
+   * @template {Element} T
+   * @param {string} id
+   * @param {new (...args: any[]) => T} type
+   */
+  const queryElement = (id, type) => {
+    const el = document.getElementById(id);
+    if (!(el instanceof type)) {
+      throw new Error(`Expected ${type} for #${id}`);
+    }
+    return el;
   };
 
-  document
-    .getElementById("messageFileCheck")
-    .addEventListener("change", function () {
+  const els = {
+    messageForm: queryElement("messageForm", HTMLFormElement),
+    messageFormStatus: queryElement("messageFormStatus", HTMLParagraphElement),
+    messageFileSpan: queryElement("messageFileSpan", HTMLSpanElement),
+    messageSubmit: queryElement("messageFormSubmit", HTMLInputElement),
+    meows: queryElement("meows", HTMLParagraphElement),
+    meowButton: queryElement("meowButton", HTMLButtonElement),
+    meowMessage: queryElement("meowMessage", HTMLSpanElement),
+    localTime: queryElement("localTime", HTMLSpanElement),
+  };
+
+  queryElement("messageFileCheck", HTMLInputElement).addEventListener(
+    "change",
+    function () {
       els.messageFileSpan.classList.toggle("hidden");
-    });
+    },
+  );
 
   els.messageForm.reset();
   els.messageForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const form = e.target;
+    if (!(form instanceof HTMLFormElement)) {
+      return;
+    }
+
     const formData = new FormData(form);
     els.messageFormStatus.textContent = "Sending...";
 
     try {
-      const response = await fetch("/functions/messages", {
+      els.messageSubmit.disabled = true;
+
+      const response = await fetch("/api/messages", {
         method: "POST",
         body: formData,
       });
@@ -41,7 +62,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       els.messageFormStatus.textContent = "Message sent!";
     } catch (err) {
-      els.messageFormStatus.textContent = `Error: ${err.message}`;
+      els.messageFormStatus.textContent = `Error: ${err instanceof Error ? err.message : "Unknown error"}`;
+    } finally {
+      els.messageSubmit.disabled = false;
     }
   });
 
@@ -49,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     els.meowMessage.textContent = "Sending meow...";
 
     try {
-      const response = await fetch("/functions/meow", {
+      const response = await fetch("/api/meow", {
         method: "POST",
       });
 
@@ -65,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       els.meowMessage.textContent = "";
     } catch (err) {
-      els.meowMessage.textContent = `Error: ${err.message}`;
+      els.meowMessage.textContent = `Error: ${err instanceof Error ? err.message : "Unknown error"}`;
     }
   });
 

@@ -11,23 +11,35 @@ import { randomUUID } from "node:crypto";
  * @param {Request} request
  * @param {any} env
  */
-export async function messages(request, env) {
+export default async (request, env) => {
   try {
     return await handleMessages(request, env);
   } catch (err) {
-    console.error("Unexpected error handling messages:", err);
-    return new Response(JSON.stringify({ error: "Internal server error" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    return Response.json({ error: "Internal Server Error" }, { status: 500 });
   }
-}
+};
 
 /**
  * @param {Request} request
  * @param {any} env
  */
-async function handleMessages(request, env) {
+const handleMessages = async (request, env) => {
+  try {
+    await env.DB.prepare(
+      `
+        CREATE TABLE IF NOT EXISTS messages (
+          id TEXT PRIMARY KEY,
+          author TEXT,
+          content TEXT NOT NULL,
+          file_name TEXT,
+          created_at TEXT NOT NULL
+        );
+      `,
+    ).run();
+  } catch {
+    return Response.json({ error: "Internal Server Error" }, { status: 500 });
+  }
+
   const url = new URL(request.url);
 
   const s3 = new S3Client({
@@ -163,4 +175,4 @@ async function handleMessages(request, env) {
       },
     });
   }
-}
+};

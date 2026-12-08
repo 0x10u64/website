@@ -1,92 +1,138 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>hiii</title>
-    <link href="/css/style.css" rel="stylesheet" />
-  </head>
-  <body>
-    <main>
-      <section class="title no-bg">
-        <div class="image">
-          <img
-            src="/img/helloohii.png"
-            style="width: 100%; height: 16rem; object-fit: contain"
-          />
-        </div>
-        <p>Scroll down here</p>
-      </section>
-      <section>
-        <p style="text-align: center">
-          Male, student, noob dev,
-          <a href="https://www.youtube.com/watch?v=j1yeSNMK08Y">IDM fan</a>
-        </p>
-        <div class="flex row" style="justify-content: center; gap: 1rem">
-          <a href="https://x.com/0x10u64">X</a>
-          <a href="https://github.com/0x10u64">GitHub</a>
-        </div>
-        <p style="text-align: center; color: #ffffff80">
-          (That's pretty much it)
-        </p>
-      </section>
-      <section>
-        <div style="text-align: center">
-          <span>My time right now is...</span>
-          <h1 id="localTime" style="font-variant-numeric: tabular-nums">
-            12:00 AM
-          </h1>
-        </div>
-      </section>
-      <section>
-        <p id="meows">Meows: {meows}</p>
-        <button id="meowButton">I meow this</button>
-        <span id="meowMessage"></span>
-      </section>
-      <section>
-        <p>Send me stuff!!!</p>
-        <form id="messageForm">
-          <label for="author">Your name (Optional)</label>
-          <br />
-          <input name="author" type="text" placeholder="Anonymous" />
-          <br />
-          <label for="content">Message</label>
-          <br />
-          <textarea
-            name="content"
-            style="min-width: 16rem; min-height: 4rem"
-            required
-          ></textarea>
-          <br />
-          <span>
-            <input id="messageFileCheck" name="includeFile" type="checkbox" />
-            <label for="includeFile">Attach a picture</label>
-            <br />
-            <span id="messageFileSpan" class="hidden">
-              <label for="file">Picture</label>
-              <input name="file" type="file" accept="image/*" />
-              <br />
-            </span>
-          </span>
-          <input type="submit" value="Send!!!" />
-        </form>
-        <p id="messageFormStatus"></p>
-      </section>
-      <section>
-        <p>
-          I also run
-          <a target="_blank" href="https://bracketfish.pages.dev"
-            >bracketfish</a
-          >
-          which is a half-assed imageboard with absolutely nothing interesting
-          happening on it so feel free to check it out thanks
-        </p>
-      </section>
-      <section>
-        <p style="text-align: center">Bye bye!!</p>
-      </section>
-    </main>
+<section>
+  <p class="title">Hi</p>
+  <div class="content">
+    <p>
+      Male, student, noob dev,
+      <a target="_blank" href="https://www.youtube.com/watch?v=j1yeSNMK08Y"
+        >IDM fan</a
+      ><br />
+    </p>
+    <p>---</p>
+    <p>
+      Also quite obviously a programmer. I make web-adjacent stuff and did some
+      systems programming before.
+    </p>
+    <p>
+      Now also studying and practicing DSA and doing competitive programming
+      with it, half-voluntarily
+    </p>
+    <p>---</p>
+    <p>
+      My time here right now is
+      <span id="localTime">12:00 AM</span> and I can't maintain a healthy sleep
+      schedule
+    </p>
+    <p>
+      I run
+      <a target="_blank" href="https://bracketfish.pages.dev">bracketfish</a>
+      which is a half-assed imageboard with absolutely nothing interesting
+      happening on it
+    </p>
+    <p>
+      I'm super broke and I can't afford a domain. If you could magically send
+      me money and make it appear under my pillow by morning that would be
+      greatly appreciated.
+    </p>
+    <p>---</p>
+    <p>
+      That's pretty much it as I suck at writing about myself and
+      <a
+        target="_blank"
+        href="https://en.wikipedia.org/wiki/Se_Acab%C3%B3_La_Fiesta"
+        >don't feel like revealing any more stuff</a
+      >
+    </p>
+  </div>
+</section>
 
-    <script src="/js/index.js"></script>
-  </body>
-</html>
+<section>
+  <p class="title">Contact</p>
+  <div class="content">
+    <span>
+      <a
+        target="_blank"
+        href="https://smp16.simplex.im/a#Rd3fMSImfq42_UEVvOKhZHYGRciZsaKPOIHsWun1O68"
+        >SimpleX</a
+      >
+    </span>
+    <span>
+      <a target="_blank" href="https://x.com/0x10u64">X/Twitter</a>
+    </span>
+  </div>
+</section>
+
+<section>
+  <p class="title">last.fm nuked</p>
+  <div class="content">
+    <p>
+      There was previously a section here displaying the last tracks I listened
+      to using last.fm,
+      <a
+        target="_blank"
+        href="https://www.reddit.com/r/lastfm/comments/1xzkxxc/api_keys_will_require_pro_from_1st_december/"
+        >but because they're evil now</a
+      >
+      (<- reddit URL alert) I can no longer display them that way
+    </p>
+    <p>I'll figure out what to replace it with sooner or later</p>
+  </div>
+</section>
+
+<section>
+  <p class="title">Send me stuff</p>
+  <div class="content">
+    <form id="messageForm">
+      <label for="author">Your name (Optional)</label>
+      <br />
+      <input name="author" type="text" placeholder="Anonymous" />
+      <br />
+      <label for="content">Message</label>
+      <br />
+      <textarea
+        name="content"
+        style="min-width: 16rem; min-height: 4rem"
+        required
+      ></textarea>
+      <br />
+      <span>
+        <input id="messageFileCheck" name="includeFile" type="checkbox" />
+        <label for="messageFileCheck">Attach a picture</label>
+        <br />
+        <span id="messageFileSpan" class="hidden">
+          <label for="messageFormFile">Picture</label>
+          <input
+            id="messageFormFile"
+            name="file"
+            type="file"
+            accept="image/*"
+          />
+          <br />
+        </span>
+      </span>
+      <input id="messageFormSubmit" type="submit" value="Send!!!" /><br />
+      <p>(Only I can see these)</p>
+    </form>
+    <p id="messageFormStatus"></p>
+  </div>
+</section>
+
+<section>
+  <p class="title">Meow</p>
+  <div class="content">
+    <div>
+      <p id="meows">Meows: {meows}</p>
+      <button id="meowButton">I meow this</button>
+      <span id="meowMessage"></span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="title">Uhhhh</p>
+  <div class="content">
+    <p>I should probably add more stuff here</p>
+    <p>No idea what though</p>
+  </div>
+</section>
+
+<script src="/js/index.js"></script>

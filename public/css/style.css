@@ -1,0 +1,180 @@
+@font-face {
+  font-family: "Cousine";
+  src: url("/fonts/Cousine-Regular.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes background-animation-x {
+  0% {
+    background-position-x: 0;
+  }
+
+  50% {
+    background-position-x: 80vh;
+  }
+
+  100% {
+    background-position-x: 0;
+  }
+}
+
+@keyframes background-animation-y {
+  0% {
+    background-position-y: 0;
+  }
+
+  100% {
+    background-position-y: 20vh;
+  }
+}
+
+body {
+  color: #ccc;
+  background: #000;
+  font-family: "Cousine", monospace;
+  font-size: 1rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+a {
+  position: relative;
+  color: #fff;
+  text-decoration-color: #fff8;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-color: #fff;
+}
+
+input,
+textarea,
+button {
+  padding: 4px;
+  font-family: "Cousine", monospace;
+  font-weight: 400;
+  font-size: 1rem;
+  color: #ccc;
+  background: #222;
+  border-radius: 0;
+  border: #444 1px solid;
+}
+
+input,
+textarea {
+  max-width: 100%;
+}
+
+input:hover,
+textarea:hover,
+button:hover {
+  background: #1e1e1e;
+}
+
+input:active,
+textarea:active,
+button:active {
+  background: #131313;
+}
+
+input:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+  border-color: #285577;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  gap: 2px;
+}
+
+span.hidden {
+  display: none;
+}
+
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: #222;
+}
+
+header > * {
+  color: #888;
+  padding: 8px;
+  text-decoration: none;
+}
+
+header > .current {
+  color: #ccc;
+  background: #285577;
+}
+
+section {
+  width: 100%;
+}
+
+section > * {
+  padding: 8px;
+}
+
+section > .title {
+  border: 1px solid #4c7899;
+  background: #285577;
+}
+
+section > .content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 2px solid #285577;
+  border-top: none;
+}
+
+section.in-mailbox {
+  margin: 2rem;
+  max-width: 32rem;
+}
+
+#yuiContainer {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.yui {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  animation: yui-appear-animation linear 1s;
+}
+
+@keyframes yui-appear-animation {
+  0% {
+    opacity: 0%;
+    transform: scaleX(200%) scaleY(0%);
+  }
+
+  100% {
+    opacity: 100%;
+    transform: scaleX(100%) scaleY(100%);
+  }
+}
+
+.yui.clone {
+  animation-duration: 100ms;
+}
+
+.yui.clone.green {
+  filter: sepia(100%) saturate(300%) hue-rotate(60deg);
+}
