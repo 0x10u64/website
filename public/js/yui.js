@@ -19,7 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
             yui.alt = "yui";
             yui.classList.add("yui", "clone");
 
-            if (Math.random() < 1 / 512) {
+            if (Math.random() < 1 / 1024) {
+              yui.classList.add("golden");
+            } else if (Math.random() < 1 / 512) {
               yui.classList.add("green");
             }
 

@@ -179,6 +179,10 @@ section.in-mailbox {
   filter: sepia(100%) saturate(300%) hue-rotate(60deg);
 }
 
+.yui.clone.golden {
+  filter: sepia(100%) saturate(300%) hue-rotate(-20deg);
+}
+
 canvas {
   width: 100%;
   max-width: 800px;
