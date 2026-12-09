@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   ? "When you have a friend"
                   : `When you have ${total} friends`;
             }
-          }, i * 50);
+          }, i * 25);
         }
 
         amount++;
