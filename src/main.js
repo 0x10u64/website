@@ -6,7 +6,6 @@ import notFoundPage from "../pages/404.html";
 
 import indexPage from "../pages/index.html";
 import sitemapPage from "../pages/sitemap.html";
-import setupPage from "../pages/setup.html";
 import yuiPage from "../pages/yui.html";
 import schemePage from "../pages/scheme.html";
 
@@ -28,9 +27,6 @@ export default {
         break;
       case "/map":
         pageContent = sitemapPage;
-        break;
-      case "/stp":
-        pageContent = setupPage;
         break;
       case "/yui":
         pageContent = yuiPage;
@@ -99,7 +95,6 @@ export default {
       const pageList = {
         "/": "index",
         "/map": "map",
-        "/stp": "stp",
         "/yui": "yui",
         "/sch": "sch",
       };
