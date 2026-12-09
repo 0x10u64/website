@@ -8,6 +8,7 @@ import indexPage from "../pages/index.html";
 import sitemapPage from "../pages/sitemap.html";
 import setupPage from "../pages/setup.html";
 import yuiPage from "../pages/yui.html";
+import schemePage from "../pages/scheme.html";
 
 import mailboxPage from "../pages/mailbox.html";
 
@@ -33,6 +34,9 @@ export default {
         break;
       case "/yui":
         pageContent = yuiPage;
+        break;
+      case "/sch":
+        pageContent = schemePage;
         break;
       case "/mailbox":
         pageContent = mailboxPage;
@@ -97,6 +101,7 @@ export default {
         "/map": "map",
         "/stp": "stp",
         "/yui": "yui",
+        "/sch": "sch",
       };
       const currentPage = pageList[pathname];
 
