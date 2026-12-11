@@ -187,4 +187,9 @@ canvas {
   width: 100%;
   max-width: 800px;
   max-height: 600px;
+  border: 1px solid #285577;
+}
+
+div[hidden] {
+  display: none;
 }
