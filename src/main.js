@@ -5,6 +5,7 @@ import layoutPage from "../pages/layout.html";
 import notFoundPage from "../pages/404.html";
 
 import indexPage from "../pages/index.html";
+import aboutPage from "../pages/about.html";
 import sitemapPage from "../pages/sitemap.html";
 import yuiPage from "../pages/yui.html";
 import schemePage from "../pages/scheme.html";
@@ -26,13 +27,16 @@ export default {
       case "/":
         pageContent = indexPage;
         break;
+      case "/about":
+        pageContent = aboutPage;
+        break;
       case "/map":
         pageContent = sitemapPage;
         break;
       case "/yui":
         pageContent = yuiPage;
         break;
-      case "/sch":
+      case "/scheme":
         pageContent = schemePage;
         break;
       case "/bounce":
@@ -98,9 +102,10 @@ export default {
       /** @type {Object<string, string>} */
       const pageList = {
         "/": "index",
+        "/about": "about",
         "/map": "map",
         "/yui": "yui",
-        "/sch": "sch",
+        "/scheme": "scheme",
         "/bounce": "bounce",
       };
       const currentPage = pageList[pathname];

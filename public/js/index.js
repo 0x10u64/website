@@ -20,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
     meows: queryElement("meows", HTMLParagraphElement),
     meowButton: queryElement("meowButton", HTMLButtonElement),
     meowMessage: queryElement("meowMessage", HTMLSpanElement),
-    localTime: queryElement("localTime", HTMLSpanElement),
   };
 
   queryElement("messageFileCheck", HTMLInputElement).addEventListener(
@@ -91,23 +90,4 @@ document.addEventListener("DOMContentLoaded", () => {
       els.meowMessage.textContent = `Error: ${err instanceof Error ? err.message : "Unknown error"}`;
     }
   });
-
-  const localTimeTimer = () => {
-    const localTime = new Intl.DateTimeFormat("en-US", {
-      timeZone: "+05:00",
-      hour: "numeric",
-      minute: "2-digit",
-      second: "2-digit",
-    });
-
-    const localTimeString = localTime.format(new Date());
-
-    if (els.localTime.textContent != localTimeString) {
-      els.localTime.textContent = localTimeString;
-    }
-
-    setTimeout(localTimeTimer, 100);
-  };
-
-  localTimeTimer();
 });
